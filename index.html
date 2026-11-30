@@ -30,7 +30,7 @@ h1 em{font-style:normal;color:var(--acc)}
 h2{font-weight:600;font-size:clamp(24px,3vw,32px);line-height:1.15;margin:0 0 16px;letter-spacing:-.3px}
 .lead{font-size:14px;line-height:1.65;color:var(--soft);max-width:520px;margin:14px 0 0}
 .alert{display:flex;gap:10px;align-items:flex-start;padding:12px 16px;border-radius:10px;font-size:14px;line-height:1.5;background:#fff}
-.alert i{flex:none;width:8px;height:8px;border-radius:4px;margin-top:7px;background:var(--warn)}.alert.ok i{background:var(--ok)}
+.alert i{flex:none;width:8px;height:8px;border-radius:4px;margin-top:7px;background:var(--warn)}.alert.ok i{background:var(--ok)}.alert.note i{background:var(--mute)}.alert.note{color:var(--soft);font-size:13px}.anl details{background:var(--bg);margin-bottom:8px;padding:14px 16px}.anl summary{gap:12px;align-items:baseline}.anl summary span:first-child{flex:1}.anl .tg{font-size:11px;color:var(--mute);font-weight:500;margin-right:6px}.anl p{font-size:13px;line-height:1.6;color:var(--soft);margin:10px 0 0}.anl h4{font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--acc);margin:14px 0 4px}.anl ul{margin:0;padding-left:18px;font-size:13px;line-height:1.6;color:var(--ink)}.anl li{margin:3px 0}
 .live{background:var(--dark);color:#fff;border-radius:16px;padding:6px 0}
 .lh{display:flex;justify-content:space-between;align-items:center;padding:12px 20px;border-bottom:1px solid var(--dline);font-size:14px;font-weight:500}
 .lh span:last-child,.mono{font-family:var(--mono);font-size:12px;color:var(--dmute);font-weight:400}
@@ -109,6 +109,7 @@ svg text{font-family:var(--mono)}
 </div>
 <div id="anview" style="display:none;flex-direction:column;gap:20px">
 <div class="filt"><span class="fl">Chaîne</span><div class="chips" id="fch"></div><span class="fl">Plateforme</span><div class="chips" id="fpl"></div><span class="fl">Période</span><div class="chips" id="fpe"></div></div>
+<div class="panel anl"><div class="ph"><b>Analyses et décisions</b><span id="anlsub"></span></div><div id="anl"></div></div>
 <div class="kpis" id="akpi"></div>
 <div class="panel"><div class="ph"><b>Vues par semaine</b><span id="vwsub"></span></div><div id="avw"></div></div>
 <div class="panel"><div class="ph"><b>Abonnés</b><span>par compte</span></div><div id="afol"></div></div>
@@ -181,7 +182,7 @@ function insights(c){
  document.getElementById('top').innerHTML=(s.top||[]).map((v,i)=>`<div class="vid"><span class="r">${i+1}</span><span>${esc(v.title)}<small>${esc(v.detail)}</small></span><span class="v">${fr(v.views)}</span></div>`).join('');
 }
 function warm(c){
- const w=c.warmup||[];document.getElementById('warmsec').style.display=w.length?'block':'none';
+ const w=Array.isArray(c.warmup)?c.warmup:[];document.getElementById('warmsec').style.display=w.length?'block':'none';
  const el=document.getElementById('warm');
  el.innerHTML=w.map((x,i)=>`<div class="draft"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><a href="${esc(x.url)}" target="_blank" rel="noopener" style="color:var(--ink);font-size:14px">${esc(x.label)} ↗</a><button class="btn ghost" data-wc="wc${i}">Copier</button></div><p class="cap" id="wc${i}">${esc(x.comment)}</p></div>`).join('');
  copyBtns(el,'data-wc');
@@ -198,6 +199,9 @@ function renderAn(){
  chipRow('fch',[['all','Toutes'],...chs.map(k=>[k,NM[k]||k])],'ch');
  chipRow('fpl',[['all','Toutes'],['TikTok','TikTok'],['YouTube','YouTube']],'pl');
  chipRow('fpe',[[7,'7 jours'],[30,'30 jours'],[0,'Tout']],'pe');
+ const AL=[];Object.entries(data.channels).forEach(([k,c])=>{if(AN.ch!=='all'&&AN.ch!==k)return;(c.analyses||[]).forEach(a=>AL.push({...a,ch:k}))});AL.sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+ document.getElementById('anlsub').textContent=AL.length?'plus récentes en premier':'';
+ document.getElementById('anl').innerHTML=AL.length?AL.map((a,i)=>`<details${i===0?' open':''}><summary><span><span class="tg">${esc(NM[a.ch]||a.ch)}${a.tag?' · '+esc(a.tag):''}</span>${esc(a.title)}</span><span style="font-size:12px;color:var(--mute);font-weight:400">${new Date(a.date).toLocaleDateString('fr-FR',{day:'2-digit',month:'2-digit'})}</span></summary>${a.summary?`<p>${esc(a.summary)}</p>`:''}${(a.points||[]).length?`<h4>Constats</h4><ul>${a.points.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}${(a.decisions||[]).length?`<h4>Décisions</h4><ul>${a.decisions.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}</details>`).join(''):'<p style="font-size:13px;color:var(--soft);margin:0">Pas encore d\'analyse pour ce filtre.</p>';
  const lim=AN.pe?Date.now()-AN.pe*864e5:0;
  const V=allVids().filter(v=>(AN.ch==='all'||v.ch===AN.ch)&&(AN.pl==='all'||v.platform===AN.pl)&&new Date(v.date)>=lim);
  const sum=k=>V.reduce((a,v)=>a+(v[k]||0),0),views=sum('views'),eng=sum('likes')+sum('comments')+sum('shares')+sum('saves');
@@ -264,6 +268,7 @@ function render(){
  const al=(data.alerts||[]).filter(a=>a.startsWith(c.name)||!Object.values(data.channels).some(x=>a.startsWith(x.name)));
  document.getElementById('logline').innerHTML=al.length?`<button class="logbar" onclick="const d=document.getElementById('logsec');d.open=true;d.scrollIntoView({behavior:'smooth'})"><span><i></i>PROBLÈME · ${al.length} point${al.length>1?'s':''} à vérifier</span><span>Voir le log →</span></button>`:'<div class="logbar ok"><span><i></i>TOUT EST OK</span></div>';
  document.getElementById('alerts').innerHTML=al.length?al.map(a=>`<div class="alert"><i></i><span>${esc(a)}</span></div>`).join(''):'<div class="alert ok"><i></i><span>Aucune action requise aujourd\'hui</span></div>';
+ document.getElementById('alerts').innerHTML+=(c.notes||[]).map(n=>`<div class="alert note"><i></i><span>${esc(n)}</span></div>`).join('');
  live(c);drafts(c);stats(c);chart(c);insights(c);warm(c);
  document.getElementById('upcoming').innerHTML=(c.upcoming||[]).map(u=>`<div class="up"><b>${esc(u.day)}</b><span>${esc(u.text)}</span></div>`).join('');
  document.getElementById('updated').textContent='Mis à jour le '+new Date(data.updated).toLocaleString('fr-FR',{dateStyle:'long',timeStyle:'short'});

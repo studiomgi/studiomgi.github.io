@@ -31,3 +31,8 @@ Un seul appel par source et par jour : ne jamais paginer longuement ni rappeler 
 
 `keywords` (racine) : listes de hashtags et de tags par chaîne, maintenues à la main. Les tâches ne doivent JAMAIS les supprimer ni les modifier.
 - `warmup` (Tamko) : liste fixe de liens de chauffe TikTok (créateurs et hashtags de la niche, avec un commentaire à copier). Les tâches quotidiennes n'y touchent pas.
+
+MISE À JOUR 30/11 (TELLR, communication allégée) : le fichier de chaîne accepte deux champs de plus dans `channel` :
+- `notes` : liste de phrases courtes (journal sans urgence), affichées dans le Log de la chaîne. Elles ne déclenchent PAS la barre « PROBLÈME ».
+- `analyses` : liste d'entrées {date "AAAA-MM-JJ", title, tag, summary, points [..], decisions [..]}, affichées dans l'onglet ANALYSES (les plus récentes en premier, filtre par chaîne).
+`alerts` (racine) reste réservé aux erreurs et gros blocages : liste vide = « TOUT EST OK ».
