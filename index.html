@@ -189,7 +189,7 @@ function warm(c){
 }
 
 const AN={ch:'all',pl:'all',pe:30,sort:'views',dir:-1,all:false};
-const NM={piv:'PIV',tamko:'TAMKO',tellr:'TELLR',kess:'KESS'};
+const NM={piv:'PIV',tellr:'TELLR',replik:'REPLIK',outratl:'OUTRATL',rush:'RUSH'};
 function allVids(){const r=[];Object.entries(data.channels).forEach(([k,c])=>(c.videos||[]).forEach(v=>r.push({...v,ch:k})));return r}
 function chipRow(id,opts,key){document.getElementById(id).innerHTML=opts.map(([v,l])=>`<button class="${AN[key]==v?'on':''}" data-v="${v}">${l}</button>`).join('');document.querySelectorAll('#'+id+' button').forEach(b=>b.onclick=()=>{AN[key]=isNaN(+b.dataset.v)?b.dataset.v:+b.dataset.v;renderAn()})}
 function wk(d){const x=new Date(d);const day=(x.getDay()+6)%7;x.setHours(0,0,0,0);x.setDate(x.getDate()-day);return x}
@@ -258,7 +258,7 @@ function renderAn(){
 }
 
 function render(){
- const LBL={piv:'PIV',tamko:'TAMKO',tellr:'TELLR',kess:'KESS'};
+ const LBL={piv:'PIV',tellr:'TELLR',replik:'REPLIK',outratl:'OUTRATL',rush:'RUSH'};
  document.getElementById('tabs').innerHTML=Object.entries(data.channels).map(([k,v])=>`<button role="tab" aria-selected="${k===cur}" data-k="${k}">${esc(LBL[k]||v.name.toUpperCase())}</button>`).join('')+`<button role="tab" aria-selected="${cur==='analyses'}" data-k="analyses">ANALYSES</button>`;
  document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{cur=b.dataset.k;render()});
  document.getElementById('date').textContent=data.date_label;
@@ -275,7 +275,7 @@ function render(){
 }
 const HASH='07949f49ae2384c34ca7d5470e5df851ece481869440028d6189237785bf0bda';
 async function sha(t){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
-const SRC={piv:'https://raw.githubusercontent.com/shinkoco/piv-videos/main/hub/piv.json',tamko:'https://raw.githubusercontent.com/shinkoco/tamko-videos/main/hub/tamko.json',tellr:'https://raw.githubusercontent.com/shinkoco/tellr-videos/main/hub/tellr.json',kess:'https://raw.githubusercontent.com/shinkoco/kessquiz-videos/main/hub/kess.json'};
+const SRC={piv:'https://raw.githubusercontent.com/shinkoco/piv-videos/main/hub/piv.json',tellr:'https://raw.githubusercontent.com/shinkoco/tellr-videos/main/hub/tellr.json',replik:'https://raw.githubusercontent.com/shinkoco/replik-videos/main/hub/replik.json',outratl:'https://raw.githubusercontent.com/shinkoco/outratl-videos/main/hub/outratl.json',rush:'https://raw.githubusercontent.com/shinkoco/rush-videos/main/hub/rush.json'};
 function load(){fetch('data.json?'+Date.now()).then(r=>r.json()).then(async d=>{
  await Promise.all(Object.entries(SRC).map(([k,u])=>fetch(u+'?'+Date.now()).then(r=>r.ok?r.json():null).then(x=>{if(x&&x.channel){d.channels[k]=x.channel;if(x.updated&&x.updated>d.updated){d.updated=x.updated;d.date_label=x.date_label||d.date_label}d.alerts=(d.alerts||[]).filter(a=>!a.startsWith(d.channels[k].name)).concat(x.alerts||[])}}).catch(()=>{})));
  data=d;render()}).catch(()=>{document.getElementById('summary').textContent='Données indisponibles pour le moment.'})}

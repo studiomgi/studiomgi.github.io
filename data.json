@@ -128,6 +128,144 @@
    },
    "best_time": null
   },
+  "tellr": {
+   "name": "TELLR",
+   "headline": [
+    "TELLR ",
+    "en préparation"
+   ],
+   "summary": "La chaîne n'a pas encore publié.",
+   "kpis": [
+    {
+     "platform": "TikTok",
+     "label": "Vues",
+     "detail": "7 derniers jours",
+     "value": null,
+     "unit": "vues",
+     "bar": 0
+    }
+   ],
+   "followers": {
+    "label": "Abonnés TikTok",
+    "value": null,
+    "goal": 1000
+   },
+   "today": [],
+   "upcoming": [],
+   "drafts": []
+  },
+  "replik": {
+   "name": "REPLIK",
+   "headline": [
+    "REPLIK ",
+    "en lancement"
+   ],
+   "summary": "Données en attente du premier passage de la tâche.",
+   "kpis": [
+    {
+     "platform": "TikTok",
+     "label": "Vues",
+     "detail": "7 derniers jours",
+     "value": null,
+     "unit": "vues",
+     "bar": 0
+    },
+    {
+     "platform": "YouTube",
+     "label": "Vues",
+     "detail": "7 derniers jours",
+     "value": null,
+     "unit": "vues",
+     "bar": 0
+    }
+   ],
+   "followers": {
+    "label": "Abonnés TikTok",
+    "value": null,
+    "goal": 1000
+   },
+   "today": [],
+   "upcoming": [],
+   "notes": [],
+   "analyses": []
+  },
+  "outratl": {
+   "name": "OUTRATL",
+   "headline": [
+    "OUTRATL ",
+    "en lancement"
+   ],
+   "summary": "Données en attente du premier passage de la tâche.",
+   "kpis": [
+    {
+     "platform": "TikTok",
+     "label": "Vues",
+     "detail": "7 derniers jours",
+     "value": null,
+     "unit": "vues",
+     "bar": 0
+    }
+   ],
+   "followers": {
+    "label": "Abonnés TikTok",
+    "value": null,
+    "goal": 1000
+   },
+   "today": [],
+   "upcoming": [],
+   "notes": [],
+   "analyses": []
+  },
+  "rush": {
+   "name": "RUSH",
+   "headline": [
+    "RUSH ",
+    "en lancement"
+   ],
+   "summary": "Données en attente du premier passage de la tâche.",
+   "kpis": [
+    {
+     "platform": "TikTok",
+     "label": "Vues",
+     "detail": "7 derniers jours",
+     "value": null,
+     "unit": "vues",
+     "bar": 0
+    },
+    {
+     "platform": "YouTube",
+     "label": "Vues",
+     "detail": "7 derniers jours",
+     "value": null,
+     "unit": "vues",
+     "bar": 0
+    }
+   ],
+   "followers": {
+    "label": "Abonnés TikTok",
+    "value": null,
+    "goal": 1000
+   },
+   "today": [],
+   "upcoming": [],
+   "notes": [],
+   "analyses": []
+  }
+ },
+ "keywords": {
+  "piv": {
+   "hashtags": "#gta6 #gtavi #gta6gameplay #grandtheftauto6 #gta6fr #gta6français #gta6infos #gta6nouveautés #vicecity #leonida #gta6map #gta6lucia #gta6cars #gta6news #gta6online #rockstargames #gta6ps5 #gaming #gamingfr #jeuxvidéo #ps5 #xboxseriesx",
+   "tags": "gta 6, gta vi, grand theft auto 6, gta 6 gameplay, gta 6 fr, gta 6 français, gta 6 infos, gta 6 nouveautés, vice city, gta 6 vice city, leonida, gta 6 map, carte gta 6, gta 6 lucia, gta 6 cars, gta 6 news, gta 6 online, rockstar games, gta 6 ps5, jeux vidéo, gaming, gameplay, ps5, xbox series x",
+   "rule": "Par post : 1 cœur (#gta6, #gtavi, #gta6gameplay, #grandtheftauto6) + 2 thème + 1 FR + 1 niche. Jamais la même combinaison deux fois de suite. Jamais #shorts."
+  },
+  "tamko": {
+   "hashtags": "#arcade #gameplay #retrogames #mobilegames #simulatorgames #classicarcade #satisfyingvideo #satisfyingsimulation #relaxingvideo #physics #physicssimulation #bouncingball #2dphysics #marblerace #marblerun #algodoo #countryballs #countrybattle #battleroyale #ballescape #spinningrings #willitescape #rockpaperscissors #domino #dominoesfalling #rubegoldberg #spaceinvaders #spaceinvadersgameplay #cargame #carracinggame #whowouldwin",
+   "tags": "arcade, gameplay, retro games, classic arcade games, mobile games, simulator games, satisfying video, satisfying simulation, satisfying animation, relaxing video, physics simulation, 2d physics, bouncing ball, marble race, marble run, marble racing, algodoo marble race, countryballs, country battle, countries marble race, battle royale, ball escape, spinning rings, escape the circle, will it escape, rock paper scissors, rock paper scissors simulation, domino, dominoes falling, rube goldberg, space invaders, space invaders gameplay, space invaders arcade, car game, car race game, car racing game, who would win",
+   "rule": "Par post : 3 hashtags du format + 1 large (#arcade, #gameplay, #retrogames, #mobilegames, #simulatorgames ou #physics). Tags YouTube : ceux du format + 3 à 4 génériques. À éviter : #minigame, #arcadegames, #lastonestanding, #oddlysatisfying, #bouncingballs (bloqué par TikTok)."
+  },
+  "tellr": []
+ },
+ "archives": {
   "tamko": {
    "name": "Tamko",
    "headline": [
@@ -280,32 +418,6 @@
    ],
    "alerts": []
   },
-  "tellr": {
-   "name": "TELLR",
-   "headline": [
-    "TELLR ",
-    "en préparation"
-   ],
-   "summary": "La chaîne n'a pas encore publié.",
-   "kpis": [
-    {
-     "platform": "TikTok",
-     "label": "Vues",
-     "detail": "7 derniers jours",
-     "value": null,
-     "unit": "vues",
-     "bar": 0
-    }
-   ],
-   "followers": {
-    "label": "Abonnés TikTok",
-    "value": null,
-    "goal": 1000
-   },
-   "today": [],
-   "upcoming": [],
-   "drafts": []
-  },
   "kess": {
    "name": "Kess Quiz",
    "headline": [
@@ -347,18 +459,5 @@
    },
    "best_time": null
   }
- },
- "keywords": {
-  "piv": {
-   "hashtags": "#gta6 #gtavi #gta6gameplay #grandtheftauto6 #gta6fr #gta6français #gta6infos #gta6nouveautés #vicecity #leonida #gta6map #gta6lucia #gta6cars #gta6news #gta6online #rockstargames #gta6ps5 #gaming #gamingfr #jeuxvidéo #ps5 #xboxseriesx",
-   "tags": "gta 6, gta vi, grand theft auto 6, gta 6 gameplay, gta 6 fr, gta 6 français, gta 6 infos, gta 6 nouveautés, vice city, gta 6 vice city, leonida, gta 6 map, carte gta 6, gta 6 lucia, gta 6 cars, gta 6 news, gta 6 online, rockstar games, gta 6 ps5, jeux vidéo, gaming, gameplay, ps5, xbox series x",
-   "rule": "Par post : 1 cœur (#gta6, #gtavi, #gta6gameplay, #grandtheftauto6) + 2 thème + 1 FR + 1 niche. Jamais la même combinaison deux fois de suite. Jamais #shorts."
-  },
-  "tamko": {
-   "hashtags": "#arcade #gameplay #retrogames #mobilegames #simulatorgames #classicarcade #satisfyingvideo #satisfyingsimulation #relaxingvideo #physics #physicssimulation #bouncingball #2dphysics #marblerace #marblerun #algodoo #countryballs #countrybattle #battleroyale #ballescape #spinningrings #willitescape #rockpaperscissors #domino #dominoesfalling #rubegoldberg #spaceinvaders #spaceinvadersgameplay #cargame #carracinggame #whowouldwin",
-   "tags": "arcade, gameplay, retro games, classic arcade games, mobile games, simulator games, satisfying video, satisfying simulation, satisfying animation, relaxing video, physics simulation, 2d physics, bouncing ball, marble race, marble run, marble racing, algodoo marble race, countryballs, country battle, countries marble race, battle royale, ball escape, spinning rings, escape the circle, will it escape, rock paper scissors, rock paper scissors simulation, domino, dominoes falling, rube goldberg, space invaders, space invaders gameplay, space invaders arcade, car game, car race game, car racing game, who would win",
-   "rule": "Par post : 3 hashtags du format + 1 large (#arcade, #gameplay, #retrogames, #mobilegames, #simulatorgames ou #physics). Tags YouTube : ceux du format + 3 à 4 génériques. À éviter : #minigame, #arcadegames, #lastonestanding, #oddlysatisfying, #bouncingballs (bloqué par TikTok)."
-  },
-  "tellr": []
  }
 }
